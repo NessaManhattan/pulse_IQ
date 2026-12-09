@@ -104,4 +104,4 @@ def calculate_security_score(
             "severity_penalty": severity_penalty,
             "rate_penalty": rate_penalty
         }
-    }ss
+    }

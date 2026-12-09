@@ -14,7 +14,7 @@ PATIENT_ACTIONS = {"view", "edit", "download", "export", "delete", "share"}
 def load_logs():
     if not os.path.exists(INPUT_FILE):
         raise FileNotFoundError(
-            f"'{INPUT_FILE}' not found — run generate_raw_logs.py first."
+            f"'{INPUT_FILE}' not found â€” run generate_raw_logs.py first."
         )
     df = pd.read_csv(INPUT_FILE, sep=";", parse_dates=["timestamp"])
     print(f"Loaded {len(df)} raw log rows from {INPUT_FILE}")

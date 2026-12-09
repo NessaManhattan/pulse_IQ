@@ -1,4 +1,3 @@
- 
 import os
 import numpy as np
 import pandas as pd
@@ -30,7 +29,7 @@ THRESHOLD = 0.51
 def load_features():
     if not os.path.exists(FEATURES_FILE):
         raise FileNotFoundError(
-            f"'{FEATURES_FILE}' not found — run build_features.py first."
+            f"'{FEATURES_FILE}' not found ï¿½ run build_features.py first."
         )
     df = pd.read_csv(FEATURES_FILE, sep=";")
     print(f"Loaded {len(df)} user-day rows from {FEATURES_FILE}")
@@ -62,8 +61,8 @@ def train(df):
 
 def evaluate(df):
     if not os.path.exists(TRUTH_FILE):
-        print("No ground truth file found — skipping evaluation.")
-        print("(This is fine in a real deployment — there is no answer key.)")
+        print("No ground truth file found ï¿½ skipping evaluation.")
+        print("(This is fine in a real deployment ï¿½ there is no answer key.)")
         return df
 
     truth = pd.read_csv(TRUTH_FILE, sep=";")

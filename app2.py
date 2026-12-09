@@ -19,7 +19,7 @@ def home():
         demo_info = json.load(file)
 
     return render_template(
-        "index.html",
+        "index2.html",
 
         # Isolation Forest Findings
         ml_anomalies=security_data["ml_anomalies"],

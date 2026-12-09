@@ -20,7 +20,7 @@ ANOMALY_RATE     = 0.03        # Share of user-days that get a suspicious patter
 OPEN_HOUR        = 8
 CLOSE_HOUR       = 18
 LATE_CUTOFF_HOUR = 20
-MIDNIGHT_END     = 4           # After-midnight window: 00:00–03:59
+MIDNIGHT_END     = 4           # After-midnight window: 00:00â€“03:59
 
 STAFF = [
     {"user_id": "DENTIST_01", "role": "dentist"},
@@ -58,7 +58,7 @@ def rand_ts(date, hour):
     )
 
 def make_row(timestamp, user_id, role, action, patient_id, file_type, notes):
-    """One raw log row — no anomaly fields anywhere."""
+    """One raw log row â€” no anomaly fields anywhere."""
     return {
         "timestamp":  timestamp,
         "user_id":    user_id,
@@ -80,7 +80,7 @@ def generate_normal_day(user, date):
     for attempt in range(1, attempts + 1):
         rows.append(make_row(
             current, uid, role, "login", None, None,
-            f"Login attempt {attempt}/{attempts} — {'ok' if attempt == attempts else 'failed'}"
+            f"Login attempt {attempt}/{attempts} â€” {'ok' if attempt == attempts else 'failed'}"
         ))
         current += timedelta(seconds=random.randint(3, 12))
 
@@ -128,7 +128,7 @@ def generate_normal_day(user, date):
             )
 
         # Action Weights: view/edit/download are most common;
-        # export/delete/share happen occasionally at low volume — not inherently bad
+        # export/delete/share happen occasionally at low volume â€” not inherently bad
         action    = np.random.choice(
             ["view", "edit", "download", "export", "delete", "share"],
             p=[0.45, 0.25, 0.15, 0.08, 0.04, 0.03]
@@ -152,7 +152,7 @@ def generate_normal_day(user, date):
 
 
 def pattern_bulk_access(user, date):
-    """100-200 files in seconds — same action types, completely different speed."""
+    """100-200 files in seconds â€” same action types, completely different speed."""
     uid, role = user["user_id"], user["role"]
     n       = random.randint(100, min(200, NUM_PATIENTS))
     current = rand_ts(date, random.randint(OPEN_HOUR, CLOSE_HOUR - 1))
@@ -168,7 +168,7 @@ def pattern_bulk_access(user, date):
     return rows
 
 def pattern_after_midnight(user, date):
-    """Normal-looking actions — just happening at 01:00–03:59."""
+    """Normal-looking actions â€” just happening at 01:00â€“03:59."""
     uid, role = user["user_id"], user["role"]
     n       = random.randint(5, 20)
     current = rand_ts(date, random.randint(0, MIDNIGHT_END - 1))
@@ -195,13 +195,13 @@ def pattern_off_schedule(user, date):
         action = random.choice(["view", "edit"])
         rows.append(make_row(
             current, uid, role, action, p, "patient_record",
-            # Note: no own-schedule marker — all off-schedule, but logs don't scream it
+            # Note: no own-schedule marker â€” all off-schedule, but logs don't scream it
             f"{uid} {action} patient_record for {p} (off-schedule)"
         ))
     return rows
 
 def pattern_mass_delete(user, date):
-    """Delete is a valid action — but 5+ records in minutes is not."""
+    """Delete is a valid action â€” but 5+ records in minutes is not."""
     uid, role = user["user_id"], user["role"]
     n       = random.randint(5, 8)
     current = rand_ts(date, random.randint(OPEN_HOUR, CLOSE_HOUR - 1))
@@ -216,7 +216,7 @@ def pattern_mass_delete(user, date):
     return rows
 
 def pattern_mass_share(user, date):
-    """Share is legitimate for referrals — but 5+ in one session is unusual."""
+    """Share is legitimate for referrals â€” but 5+ in one session is unusual."""
     uid, role = user["user_id"], user["role"]
     n       = random.randint(5, 8)
     current = rand_ts(date, random.randint(OPEN_HOUR, CLOSE_HOUR - 1))
@@ -272,13 +272,13 @@ def main():
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-    # Raw Logs — No Labels
+    # Raw Logs â€” No Labels
     df = pd.DataFrame(all_rows)
     df["timestamp"] = pd.to_datetime(df["timestamp"])
     df = df.sort_values("timestamp").reset_index(drop=True)
     df.to_csv(OUTPUT_FILE, index=False, sep=";")
 
-    # Ground truth — saved separately, never shown to the model
+    # Ground truth â€” saved separately, never shown to the model
     truth_df = pd.DataFrame(truth_rows)
     truth_df.to_csv(TRUTH_FILE, index=False, sep=";")
 

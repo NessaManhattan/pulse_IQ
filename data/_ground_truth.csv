@@ -1,0 +1,10 @@
+user_id;date;true_pattern
+DENTIST_01;2026-01-08;mass_delete
+DENTIST_01;2026-01-29;mass_share
+DENTIST_01;2026-02-27;mass_share
+DENTIST_01;2026-03-25;after_midnight
+NURSE_01;2026-01-09;after_midnight
+NURSE_01;2026-03-25;mass_share
+NURSE_02;2026-01-27;after_midnight
+NURSE_02;2026-03-13;off_schedule
+NURSE_04;2026-01-20;bulk_access

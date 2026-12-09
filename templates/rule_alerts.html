@@ -1,0 +1,43 @@
+﻿<div class="panel">
+
+    <div class="panel-header">
+        <h2><img src="{{ url_for('static', filename='icons/rule_alerts.png') }}" alt="" class="heading-icon"> Rule-Based Alerts</h2>
+
+        <span class="badge">
+            {{ rule_anomalies|length }} alerts
+        </span>
+    </div>
+
+    <div class="rule-alerts-container">
+        <table class="dashboard-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>Date</th>
+                    <th>Reason</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for alert in rule_anomalies %}
+
+                <tr>
+                    <td>{{ alert.user_id }}</td>
+                    <td>{{ alert.role }}</td>
+                    <td>{{ alert.date }}</td>
+
+                    <td>
+                        {% for reason in alert.rule_reasons %}
+                        <div>
+                            {{ reason }}
+                        </div>
+                        {% endfor %}
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

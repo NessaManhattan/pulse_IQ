@@ -1,0 +1,61 @@
+﻿﻿<!-- Favicon -->
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='icons/Favicon.png') }}">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Browser Tab Title -->
+    <title>Healthcare Security Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    <div class="layout">
+        {% include "sidebar.html" %}
+
+        <main class="content">
+            {% include "topbar.html" %}
+
+            <section id="dashboard-page" class="page">
+                {% include "cards.html" %}
+
+                <div class="dashboard-grid">
+
+                    <div class="top-row">
+                        {% include "system_status.html" %}
+                        {% include "security_guidance.html" %}
+                    </div>
+
+                    <div class="bottom-row">
+                        {% include "anomalies.html" %}
+                        {% include "rule_alerts.html" %}
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section id="recommendations-page" class="page hidden">
+                {% include "recommendations.html" %}
+            </section>
+
+            <section id="logs-page" class="page hidden">
+                {% include "logs.html" %}
+            </section>
+
+            <section id="reports-page" class="page hidden">
+                {% include "reports.html" %}
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Java Script Implementation -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

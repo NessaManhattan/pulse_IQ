@@ -1,0 +1,29 @@
+﻿﻿<header class="topbar">
+
+    <div>
+        <h1>Security Intelligence Dashboard</h1>
+        <p>Intelligent Threat Monitoring for Healthcare Environments</p>
+    </div>
+
+    <div class="topbar-right">
+
+        <div class="status-box">
+            <div class="green-dot"></div>
+            {{ demo_info.status }}
+        </div>
+
+        <div class="simulation-info">
+            <strong>
+                {{ demo_info.generated_at }}
+            </strong>
+
+            <small>
+                {{ demo_info.simulation_id }}
+            </small>
+        </div>
+
+        <a href="/generate-demo" class="primary-button">
+            Generate New Demo
+        </a>
+    </div>
+</header>

@@ -1,0 +1,49 @@
+﻿﻿<aside class="sidebar">
+
+    <div class="logo">
+        <div class="shield">
+            <img src="{{ url_for('static', filename='icons/favicon.png') }}" alt="Logo">
+        </div>
+
+        <div>
+            <h2>PulseIQ</h2>
+            <p>Threat Monitoring</p>
+        </div>
+    </div>
+
+    <nav>
+        <button class="menu-button active"
+                data-page="dashboard-page">
+            <img src="{{ url_for('static', filename='icons/dashboard.png') }}" alt="" class="heading-icon"> Dashboard
+        </button>
+
+        <button class="menu-button"
+                data-page="recommendations-page">
+            <img src="{{ url_for('static', filename='icons/recommendations.png') }}" alt="" class="heading-icon"> Recommendations
+        </button>
+
+        <button class="menu-button"
+                data-page="logs-page">
+            <img src="{{ url_for('static', filename='icons/audit_logs_white.png') }}" alt="" class="heading-icon"> Audit Logs
+        </button>
+
+        <button class="menu-button"
+                data-page="reports-page">
+            <img src="{{ url_for('static', filename='icons/report_white.png') }}" alt="" class="heading-icon"> Report
+        </button>
+    </nav>
+
+    <div class="sidebar-footer">
+        <h4>Demo Practice</h4>
+        <p>
+            {{ demo_info.environment }}
+        </p>
+
+        <br>
+
+        <small>
+            {{ demo_info.simulation_id }}
+        </small>
+    </div>
+
+</aside>

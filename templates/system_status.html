@@ -1,0 +1,43 @@
+﻿<div class="panel">
+
+    <div class="panel-header">
+        <h2><img src="{{ url_for('static', filename='icons/Basic_Shield.png') }}" alt="" class="heading-icon"> System Health</h2>
+    </div>
+
+    <div class="score-circle">
+        {{ security_score }}
+    </div>
+
+    <div class="status-text">
+        {{ security_status }}
+    </div>
+    <hr>
+    <div class="status-list">
+
+        <div class="status-row">
+            <span>Anomaly Detection</span>
+            <span>Active</span>
+        </div>
+
+        <div class="status-row">
+            <span>Rule Detection</span>
+            <span>Active</span>
+        </div>
+
+        <div class="status-row">
+            <span>Log Integrity</span>
+            <span>Verified</span>
+        </div>
+
+        <div class="status-row">
+            <span>Recommendations</span>
+            <span>Ready</span>
+        </div>
+
+        <div class="status-row">
+            <span>Users Monitored</span>
+            <span>{{ total_users }}</span>
+        </div>
+
+    </div>
+</div>

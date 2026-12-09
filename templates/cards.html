@@ -1,0 +1,34 @@
+﻿﻿<div class="cards">
+    <div class="card">
+        <h3><img src="{{ url_for('static', filename='icons/Basic_Shield_Light.png') }}" alt="" class="heading-icon"> Security Score</h3>
+
+        <div class="big-number">
+            {{ security_score }}
+        </div>
+        <p>{{ security_status }}</p>
+    </div>
+
+    <div class="card">
+        <h3><img src="{{ url_for('static', filename='icons/anomaly_detection_light.png') }}" alt="" class="heading-icon"> Anomaly Detection</h3>
+        <div class="big-number">
+            {{ ml_anomalies|length }}
+        </div>
+        <p>Anomalies Detected</p>
+    </div>
+
+    <div class="card">
+        <h3><img src="{{ url_for('static', filename='icons/rule_alerts_light.png') }}" alt="" class="heading-icon"> Rule-Based Alerts</h3>
+        <div class="big-number">
+            {{ rule_anomalies|length }}
+        </div>
+        <p>Policy Violations</p>
+    </div>
+
+    <div class="card">
+        <h3><img src="{{ url_for('static', filename='icons/hash_chain_light.png') }}" alt="" class="heading-icon"> Immutable Logs</h3>
+        <div class="big-number">
+            {{ logs|length }}
+        </div>
+        <p>Verified</p>
+    </div>
+</div>

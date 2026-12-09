@@ -1,0 +1,45 @@
+﻿﻿<div class="panel">
+
+    <h2><img src="{{ url_for('static', filename='icons/pdf.png') }}" alt="" class="heading-icon"> Security Report</h2>
+    <br>
+    <p>Generate a summary of the current session</p>
+    <hr>
+
+    <table class="dashboard-table">
+        <tr>
+            <td>Simulation</td>
+            <td>{{ demo_info.simulation_id }}</td>
+        </tr>
+
+        <tr>
+            <td>Generated</td>
+            <td>{{ demo_info.generated_at }}</td>
+        </tr>
+
+        <tr>
+            <td>Security Score</td>
+            <td>{{ security_score }}/100</td>
+        </tr>
+
+        <tr>
+            <td>Risk Level</td>
+            <td>{{ security_status }}</td>
+        </tr>
+
+        <tr>
+            <td>Anomaly Detection</td>
+            <td>{{ ml_anomalies|length }}</td>
+        </tr>
+
+        <tr>
+            <td>Rule-Based Alerts</td>
+            <td>{{ rule_anomalies|length }}</td>
+        </tr>
+    </table>
+
+    <br>
+
+    <a href="/generate-report" class="primary-button">
+        Export Report
+    </a>
+</div>

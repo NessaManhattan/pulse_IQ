@@ -1,0 +1,63 @@
+﻿<div class="panel">
+
+    <div class="panel-header">
+        <h2><img src="{{ url_for('static', filename='icons/anomaly_detection.png') }}" alt="" class="heading-icon"> Anomaly Detection</h2>
+
+        <span class="badge">
+            {{ ml_anomalies|length }} detected
+        </span>
+    </div>
+
+    <div class="anomalies-container">
+        <table class="dashboard-table">
+            <thead>
+                <tr>
+
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>Date</th>
+                    <th>Activity</th>
+                    <th>Risk</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for anomaly in ml_anomalies %}
+
+                <tr>
+                    <td>{{ anomaly.user_id }}</td>
+                    <td>{{ anomaly.role }}</td>
+                    <td>{{ anomaly.date }}</td>
+
+                    <td>
+                        {{ anomaly.files_opened }} files opened
+                    </td>
+
+                    <td>
+                        {% if anomaly.anomaly_score >= 0.60 %}
+
+                        <span class="risk high">
+                            High
+                        </span>
+
+                        {% elif anomaly.anomaly_score >= 0.54 %}
+
+                        <span class="risk medium">
+                            Medium
+                        </span>
+
+                        {% else %}
+
+                        <span class="risk low">
+                            Low
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,298 @@
+﻿﻿<div style="margin-bottom:20px; display:flex; gap:15px;">
+    <a href="/export-critical-logs" class="primary-button">
+        Export Critical Logs
+    </a>
+
+    <a href="/export-all-logs" class="primary-button">
+        Export Complete Audit Log
+    </a>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h2><img src="{{ url_for('static', filename='icons/incident.png') }}" alt="" class="heading-icon"> Flagged Events</h2>
+
+        <span class="badge">
+            {{ ml_anomalies|length + rule_anomalies|length }} findings
+        </span>
+    </div>
+
+    <div class="flagged-events-container">
+        <table class="dashboard-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>Date</th>
+                    <th>Detection</th>
+                    <th>Risk</th>
+                    <th>Reason</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for anomaly in ml_anomalies %}
+                <tr>
+                    <td>{{ anomaly.user_id }}</td>
+                    <td>{{ anomaly.role }}</td>
+                    <td>{{ anomaly.date }}</td>
+                    <td>
+                        <img src="{{ url_for('static', filename='icons/anomaly_detection.png') }}" alt="" class="heading-icon"> Anomaly Detection
+                    </td>
+
+                    <td>
+                        {% if anomaly.anomaly_score >= 0.60 %}
+                        <span class="risk high">
+                            High
+                        </span>
+
+                        {% elif anomaly.anomaly_score >= 0.54 %}
+                        <span class="risk medium">
+                            Medium
+                        </span>
+
+                        {% else %}
+                        <span class="risk low">
+                            Low
+                        </span>
+
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        Behaviour anomaly detected
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="6">
+                        <details>
+                            <summary>
+                                <img src="{{ url_for('static', filename='icons/details.png') }}" alt="" class="heading-icon"> Show Details
+                            </summary>
+
+                            <div style="margin-top:15px;">
+                                <p>
+                                    <strong>Detection Origin:</strong><br>
+                                    <img src="{{ url_for('static', filename='icons/anomaly_detection.png') }}" alt="" class="heading-icon"> Anomaly Detection
+                                </p>
+                                <br>
+                                <p>
+                                    <strong>Anomaly Score:</strong><br>
+                                    {{ anomaly.anomaly_score }}
+                                </p>
+                                <br>
+                                <p>
+                                    <strong>Risk Classification:</strong><br>
+                                    {% if anomaly.anomaly_score >= 0.60 %}
+                                    High Risk
+
+                                    {% elif anomaly.anomaly_score >= 0.54 %}
+                                    Medium Risk
+
+                                    {% else %}
+                                    Low Risk
+
+                                    {% endif %}
+                                </p>
+
+                                <hr>
+
+                                <p>
+                                    <strong>Behaviour Analysis:</strong>
+                                </p>
+
+                                <p>
+                                    Files Opened:
+                                    {{ anomaly.files_opened }}
+                                    <br>
+                                    Unique Patients:
+                                    {{ anomaly.unique_patients }}
+                                    <br>
+                                    Outside Working Hours:
+                                    {% if anomaly.outside_hours == 1 %}
+                                    Yes
+                                    {% else %}
+                                    No
+                                    {% endif %}
+                                    <br>
+                                    Export Operations:
+                                    {{ anomaly.export_count }}
+                                    <br>
+                                    Delete Operations:
+                                    {{ anomaly.delete_count }}
+                                    <br>
+                                    Share Operations:
+                                    {{ anomaly.share_count }}
+                                </p>
+                            </div>
+                        </details>
+                    </td>
+                </tr>
+                {% endfor %}
+
+                {% for anomaly in rule_anomalies %}
+
+                <tr>
+                    <td>{{ anomaly.user_id }}</td>
+                    <td>{{ anomaly.role }}</td>
+                    <td>{{ anomaly.date }}</td>
+
+                    <td>
+                        <img src="{{ url_for('static', filename='icons/rule_alerts.png') }}" alt="" class="heading-icon"> Rule Engine
+                    </td>
+
+                    <td>
+                        {% if anomaly.anomaly_score >= 0.60 %}
+                        <span class="risk high">
+                            High
+                        </span>
+
+                        {% elif anomaly.anomaly_score >= 0.54 %}
+                        <span class="risk medium">
+                            Medium
+                        </span>
+
+                        {% else %}
+                        <span class="risk low">
+                            Low
+                        </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {{ anomaly.rule_reasons|join(", ") }}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="6">
+                        <details>
+
+                            <summary>
+                                <img src="{{ url_for('static', filename='icons/details.png') }}" alt="" class="heading-icon"> Show Details
+                            </summary>
+
+                            <div style="margin-top:15px;">
+                                <p>
+                                    <strong>Detection Origin:</strong><br>
+                                    <img src="{{ url_for('static', filename='icons/rule_alerts.png') }}" alt="" class="heading-icon"> Rule-Based Detection
+                                </p>
+
+                                <p>
+                                    <strong>Rule Violations:</strong><br>
+                                    {{ anomaly.rule_reasons|join(", ") }}
+                                </p>
+
+                                <p>
+                                    <strong>Anomaly Score:</strong><br>
+                                    {{ anomaly.anomaly_score }}
+                                </p>
+
+                                <hr>
+
+                                <p>
+                                    <strong>Behaviour Analysis:</strong>
+                                </p>
+
+                                <p>
+                                    Files Opened:
+                                    {{ anomaly.files_opened }}
+                                    <br>
+                                    Unique Patients:
+                                    {{ anomaly.unique_patients }}
+                                    <br>
+                                    Outside Working Hours:
+                                    {% if anomaly.outside_hours == 1 %}
+                                    Yes
+                                    {% else %}
+                                    No
+                                    {% endif %}
+                                    <br>
+                                    Export Operations:
+                                    {{ anomaly.export_count }}
+                                    <br>
+                                    Delete Operations:
+                                    {{ anomaly.delete_count }}
+                                    <br>
+                                    Share Operations:
+                                    {{ anomaly.share_count }}
+                                </p>
+                            </div>
+                        </details>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel" style="margin-top:20px">
+
+    <div class="panel-header">
+        <h2><img src="{{ url_for('static', filename='icons/pdf.png') }}" alt="" class="heading-icon"> Audit Logs</h2>
+        <span class="badge">
+            {{ logs|length }} displayed
+        </span>
+    </div>
+
+    <div class="audit-logs-container">
+        <table class="dashboard-table">
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                    <th>Patient</th>
+                    <th>Integrity</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.timestamp }}</td>
+                    <td>{{ log.user_id }}</td>
+                    <td>{{ log.role }}</td>
+                    <td>{{ log.action }}</td>
+                    <td>{{ log.patient_id }}</td>
+
+                    <td>
+                        <span class="risk low">
+                            Verified
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="6">
+                        <details>
+                            <summary>
+                                <img src="{{ url_for('static', filename='icons/details.png') }}" alt="" class="heading-icon"> Show Details
+                            </summary>
+
+                            <div style="margin-top:15px;">
+                                <p>
+                                    <strong>Previous Hash:</strong>
+                                </p>
+                                <p class="hash">
+                                    {{ log.previous_hash }}
+                                </p>
+                                <br>
+                                <p>
+                                    <strong>Current Hash:</strong>
+                                </p>
+                                <p class="hash">
+                                    {{ log.current_hash }}
+                                </p>
+                            </div>
+                        </details>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

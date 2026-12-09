@@ -1,0 +1,41 @@
+﻿﻿<div class="panel">
+
+    <div class="panel-header">
+        <h2><img src="{{ url_for('static', filename='icons/sec_rec.png') }}" alt="" class="heading-icon"> Security Recommendations</h2>
+
+        <span class="badge">
+            {{ recommendations|length }} recommendations
+        </span>
+    </div>
+
+    {% if recommendations %}
+
+    <div class="recommendations-container">
+
+        {% for recommendation in recommendations %}
+
+        <div class="recommendation-card">
+            <div class="recommendation-icon">
+                <img src="{{ url_for('static', filename='icons/sec_rec.png') }}" alt="" class="heading-icon">
+            </div>
+
+            <div class="recommendation-content">
+                <h3>{{ recommendation.source }}</h3>
+                <p>{{ recommendation.recommendation }}</p>
+
+                <span class="recommendation-priority">
+                    User:
+                    {{ recommendation.user_id }}
+                    |
+                    Date:
+                    {{ recommendation.date }}
+                </span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <p>No recommendations available.</p>
+    {% endif %}
+</div>

@@ -10,4 +10,3 @@ print(len(result["rule_anomalies"]))
 
 print("Logs:")
 print(len(result["logs"]))
-

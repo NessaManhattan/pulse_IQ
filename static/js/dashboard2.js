@@ -1,8 +1,8 @@
-﻿document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {
 
     // Sidebar Navigation
 
-    const buttons = document.querySelectorAll(".menu-button");
+    const buttons = document.querySelectorAll(".menu-button[data-page]");
 
     const pages = document.querySelectorAll(".page");
 

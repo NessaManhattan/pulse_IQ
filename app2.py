@@ -5,11 +5,23 @@ from report.pdf_report import create_pdf_report
 from report.pdf_report import create_log_report
 from setup_demo import create_demo
 import os
+from pathlib import Path
+from compliance import compliance_bp, init_db
 
+BASE_DIR = Path(__file__).resolve().parent
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
+app.config["CLARITY_DATABASE"] = str(BASE_DIR / "clarity.db")
+app.config["CLARITY_KEY_FILE"] = BASE_DIR / "devnet-keypair.json"
+app.register_blueprint(compliance_bp, url_prefix="/compliance")
+init_db(app)
 
 @app.route("/")
 def home():
+
+    # Generate the synthetic demo dataset on first run if it is missing.
+    if not (BASE_DIR / "data" / "demo_info.json").exists():
+        create_demo()
 
     # Run Security Pipeline
     security_data = run_security_pipeline()
@@ -108,4 +120,5 @@ def export_critical_logs():
     return pdf
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    os.chdir(BASE_DIR)
+    app.run(debug=False)

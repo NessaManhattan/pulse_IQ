@@ -1,4 +1,4 @@
-﻿﻿<aside class="sidebar">
+﻿<aside class="sidebar">
 
     <div class="logo">
         <div class="shield">
@@ -31,6 +31,10 @@
                 data-page="reports-page">
             <img src="{{ url_for('static', filename='icons/report_white.png') }}" alt="" class="heading-icon"> Report
         </button>
+
+        <a class="menu-button" href="{{ url_for('compliance.index') }}" style="display:block; text-decoration:none; text-align:left;">
+            Compliance
+        </a>
     </nav>
 
     <div class="sidebar-footer">

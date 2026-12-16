@@ -1,106 +1,33 @@
-# Clarity: Medical Compliance Evidence Prototype
+# PulseIQ + Clarity (integrated prototype)
 
-Clarity is a lightweight prototype exploring how small medical practices can organize compliance-related tasks and maintain verifiable records of supporting evidence.
-
-The project combines a compliance checklist, SHA-256 document fingerprinting, local evidence storage and a planned blockchain verification workflow using Solana.
-
-## The Problem
-
-Small medical practices may have limited IT security and compliance resources. Keeping track of compliance-related tasks and maintaining reliable evidence can be challenging.
-
-Clarity explores how a simple dashboard and blockchain-based fingerprints could help organize evidence and make document changes easier to detect.
+PulseIQ is the main Flask application. Clarity is integrated as a separate Flask Blueprint under `/compliance`.
 
 ## Features
 
-- **Compliance checklist:** Track compliance-related tasks and their completion status
-- **Evidence uploads:** Upload a document and generate its SHA-256 fingerprint
-- **Evidence records:** Store filenames, fingerprints, timestamps and blockchain transaction information in a local SQLite database
-- **Privacy-conscious workflow:** Uploaded document contents are not retained by the current evidence-recording workflow
-- **Solana integration:** Designed to record evidence fingerprints in Solana Devnet transaction memos so that recorded hashes can be independently checked
+- PulseIQ security monitoring dashboard, anomaly detection, security score, recommendations, hash-chain audit logs and PDF reports.
+- Clarity compliance checklist and evidence records under `/compliance`.
+- SHA-256 evidence fingerprinting and the existing Solana Devnet Memo workflow.
+- Separate storage: PulseIQ uses generated CSV files in `data/`; Clarity uses its separate SQLite database at `clarity.db`.
 
-## Technology Stack
-
-- Python
-- Flask
-- SQLite
-- HTML, CSS and JavaScript
-- SHA-256 hashing
-- Solana Devnet
-- Solana Python SDK and Solders
-
-## Getting Started
-
-### Prerequisites
-
-- Python 3.10 or later
-- pip
-- A Solana Devnet wallet for testing blockchain transactions
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/NessaManhattan/medical-compliance
-cd medical-compliance
-```
-
-### 2. Create a Virtual Environment
-
-On Windows, open PowerShell in the project directory and run:
+## Setup (Windows PowerShell)
 
 ```powershell
-python -m venv .venv
+py -m venv .venv
 .\.venv\Scripts\Activate.ps1
+py -m pip install -r requirements.txt
+py setup_demo.py
+py app.py
 ```
 
-### 3. Install Dependencies
+Open `http://127.0.0.1:5000` for PulseIQ and `http://127.0.0.1:5000/compliance/` for Clarity. `py app2.py` also launches the same integrated application if you prefer the existing filename.
 
-```powershell
-python -m pip install -r requirements.txt
-```
+## Solana Devnet
 
-### 4. Start the Application
+To record evidence hashes on Devnet, place the funded Devnet keypair JSON at `devnet-keypair.json` in the project root. This file is ignored by Git. Never commit a wallet keypair or secret key. The dashboard and evidence hashing can be used without submitting a blockchain transaction.
 
-```powershell
-python app.py
-```
+## Notes
 
-Open the following address in your browser:
-
-http://127.0.0.1:5000
-
-## How It Works
-
-1. The user opens the Clarity dashboard and reviews the compliance checklist
-2. The user uploads an evidence document
-3. Clarity calculates the document's SHA-256 fingerprint
-4. The fingerprint and associated metadata are stored in the local SQLite database
-5. The blockchain workflow is intended to record the fingerprint in a Solana transaction memo
-6. After a transaction is successfully confirmed, its signature can be used to inspect the transaction on Solana Explorer
-
-A SHA-256 fingerprint can help detect whether a document has changed since its fingerprint was recorded. It does not, by itself, prove that a document is authentic or that a medical practice complies with applicable regulations.
-## Current Project Status
-
-The dashboard, compliance checklist, evidence upload, hash generation and local database functionality are implemented.
-
-The Solana transaction workflow is implemented in the project but still requires a successful on-chain transaction to be demonstrated.
-
-Clarity is an experimental prototype, not a certified compliance solution.
-
-## Privacy and Security
-
-- Uploaded evidence documents are not retained by the current evidence-recording workflow
-- The local database stores evidence metadata and document fingerprints
-- Never publish private keys, wallet keypair files, credentials, or sensitive medical documents
-- Use sample documents and test accounts during development
-- Blockchain transactions are publicly inspectable. Only record information suitable for public disclosure
-
-## Future Improvements
-
-- Complete and demonstrate on-chain fingerprint recording
-- Improve document integrity verification and transaction status reporting
-- Explore the workflow with small medical practices
-
-## Project Purpose
-
-Clarity explores how blockchain technology can support evidence integrity in healthcare-related compliance workflows. The goal is to provide a simple, understandable tool for small practices without requiring them to manage a complex compliance platform.
-
+- This is a demonstration prototype, not a production compliance platform.
+- Evidence document contents are not persisted; only the filename, SHA-256 fingerprint, timestamp, memo and transaction metadata are stored locally.
+- A hash match demonstrates byte-level integrity relative to the recorded fingerprint; it does not establish that the document is authentic or that a practice is legally compliant.
+- Keep Flask debug mode disabled outside local development.

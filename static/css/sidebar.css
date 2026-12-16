@@ -1,6 +1,6 @@
-﻿﻿.sidebar {
+.sidebar {
     width: 260px;
-    background: #0f172a;
+    background: #76759c; /*change here for sidebar background color:*/
     color: white;
     display: flex;
     flex-direction: column;
@@ -19,7 +19,7 @@
     width: 45px;
     height: 45px;
     border-radius: 14px;
-    background: white;
+    background: rgb(248, 241, 241);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -37,7 +37,7 @@
 }
 
 .logo p {
-    color: #94a3b8;
+    color: #2c2f35; /* for the color of the text below Pulse IQ */
 }
 
 nav {
@@ -60,17 +60,17 @@ nav {
 }
 
     .menu-button:hover {
-        background: #1e293b;
+        background: #b2c2db; /* color when hovering over side bar buttons */
         color: white;
     }
 
     .menu-button.active {
-        background: #2563eb;
+        background: #1a2f5c; /* color for the active sidebar button */
         color: white;
     }
 
 .sidebar-footer {
-    border-top: 1px solid rgba(255,255,255,.1);
+    border-top: 1px solid rgba(255,255,255,.1); 
     padding-top: 20px;
     color: #94a3b8;
     font-size: 13px;

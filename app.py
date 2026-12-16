@@ -1,4 +1,3 @@
-
 from flask import Flask, jsonify, render_template, request
 import hashlib
 import sqlite3
@@ -345,7 +344,7 @@ def record_evidence_on_solana(record_id):
             )
         }), 502
 
-    
+
 def decode_base58(value):
     """Decode a Base58-encoded Solana instruction's data."""
     alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
@@ -484,4 +483,10 @@ def health_check():
 init_db()
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+        debug=True,
+        ssl_context=(
+            str(BASE_DIR / "certs" / "localhost.pem"),
+            str(BASE_DIR / "certs" / "localhost-key.pem")
+        )
+    )

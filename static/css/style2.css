@@ -1,7 +1,7 @@
-﻿﻿@import url("sidebar.css");
-@import url("topbar.css");
-@import url("cards.css");
-@import url("tables.css");
+﻿@import url("/static/css/sidebar.css");
+@import url("/static/css/topbar.css");
+@import url("/static/css/cards.css");
+@import url("/static/css/tables.css");
 
 * {
     margin: 0;
